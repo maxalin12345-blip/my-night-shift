@@ -20,6 +20,9 @@ approved model/endpoint mapping. If all active routes fail, the run still fails.
 
 ## Shared local environment
 
+The tracked `fcc-gemini-provider.ts`, `omega.agent.json`, and `.env.example` preserve the FCC
+loopback endpoint and the fallback order (Gemini keys 2/3, then OpenRouter keys 1/2). Copy
+`.env.example` to the ignored `.env` for local credentials; never commit `.env` or real key values.
 The ignored project `.env` is loaded in-process by the Omega Studio workflow module and CLI before
 provider setup. Launch Claude/FCC CLI or Tyrion with `npm run launch:claude` or `npm run launch:tirion`
 so the child process inherits the same environment; exit an already-running instance first, since a
