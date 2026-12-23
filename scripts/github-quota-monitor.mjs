@@ -194,11 +194,15 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   try {
     process.loadEnvFile(envFile);
     const once = process.argv.includes("--once");
-    do {
+    if (once) {
       const result = await checkGithubQuota();
-      if (!once) await new Promise((resolvePromise) => setTimeout(resolvePromise, 300_000));
-      else if (result.alerts.length === 0) console.log(`[OK] GitHub REST limits and monthly usage checked at ${result.checkedAt}.`);
-    } while (!once);
+      if (result.alerts.length === 0) console.log(`[OK] GitHub REST limits and monthly usage checked at ${result.checkedAt}.`);
+    } else {
+      while (true) {
+        await checkGithubQuota();
+        await new Promise((resolvePromise) => setTimeout(resolvePromise, 300_000));
+      }
+    }
   } catch {
     console.error("[ERROR] GitHub quota monitor failed; check local monitor configuration.");
     process.exitCode = 1;

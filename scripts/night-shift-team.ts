@@ -392,12 +392,42 @@ async function runAgentText(
     .join("\n");
 }
 
-function parseJsonObject(text: string): Record<string, unknown> {
-  const match = text.match(/\{[\s\S]*\}/);
-  if (!match) throw new StageExecutionError("Omega agent returned invalid structured output.");
+export function parseJsonObject(text: string): Record<string, unknown> {
+  let start = -1;
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  let jsonText: string | undefined;
+
+  for (let index = 0; index < text.length; index += 1) {
+    const character = text[index];
+    if (start === -1) {
+      if (character !== "{") continue;
+      start = index;
+      depth = 1;
+      continue;
+    }
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (character === "\\") escaped = true;
+      else if (character === "\"") inString = false;
+      continue;
+    }
+    if (character === "\"") inString = true;
+    else if (character === "{") depth += 1;
+    else if (character === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        jsonText = text.slice(start, index + 1);
+        break;
+      }
+    }
+  }
+
+  if (!jsonText) throw new StageExecutionError("Omega agent returned invalid structured output.");
   let value: unknown;
   try {
-    value = JSON.parse(match[0]);
+    value = JSON.parse(jsonText);
   } catch {
     throw new StageExecutionError("Omega agent returned invalid structured output.");
   }

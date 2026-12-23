@@ -4,10 +4,17 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   executeStages,
+  parseJsonObject,
   PipelineRunStore,
   type RunState,
   type Stage
 } from "./night-shift-team.js";
+
+assert.deepEqual(
+  parseJsonObject('Agent output:\n```json\n{"nested":{"text":"brace } and quote \\""},"ok":true}\n```'),
+  { nested: { text: 'brace } and quote "' }, ok: true }
+);
+assert.throws(() => parseJsonObject('{"incomplete": true'), /invalid structured output/);
 
 const temp = await mkdtemp(join(tmpdir(), "night-shift-resume-"));
 const runsDirectory = join(temp, "runs");
