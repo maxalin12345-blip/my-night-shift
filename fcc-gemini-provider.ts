@@ -61,7 +61,7 @@ export class FccGeminiProvider implements ModelProvider {
     ) {
       throw new TypeError("FCC_BASE_URL must be a loopback HTTP(S) URL without credentials or query parameters.");
     }
-    this.baseUrl.pathname = this.baseUrl.pathname.replace(/\/+$/, "");
+    this.baseUrl.pathname = trimTrailingSlashes(this.baseUrl.pathname);
   }
 
   async generate(request: ModelRequest): Promise<ModelResponse> {
@@ -117,7 +117,7 @@ export class FccGeminiProvider implements ModelProvider {
       ? this.requestModel.replace(/^gemini\/models\//, "")
       : this.requestModel;
     const resource = encodeURIComponent(`${modelResource}:generateContent`);
-    const endpoint = new URL(`${this.baseUrl.href.replace(/\/+$/, "")}/v1beta/models/${resource}`);
+    const endpoint = new URL(`${trimTrailingSlashes(this.baseUrl.href)}/v1beta/models/${resource}`);
     const timeoutSignal = AbortSignal.timeout(DEFAULT_MODEL_REQUEST_TIMEOUT_MS);
     const signal = request.signal
       ? AbortSignal.any([request.signal, timeoutSignal])
@@ -148,6 +148,12 @@ export class FccGeminiProvider implements ModelProvider {
     if (apiError) throw new Error(geminiFailureMessage(apiError.code, payload));
     return modelResponse(payload);
   }
+}
+
+function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") end -= 1;
+  return value.slice(0, end);
 }
 
 function geminiFailureMessage(status: number | undefined, payload: unknown): string {

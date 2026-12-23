@@ -41,7 +41,7 @@ for (const failure of [
   })
 ]) {
   calls.length = 0;
-  const primary = new FccGeminiProvider("http://127.0.0.1:8082", async (input) => {
+  const primary = new FccGeminiProvider("http://127.0.0.1:8082////", async (input) => {
     calls.push(String(input));
     return failure;
   });
