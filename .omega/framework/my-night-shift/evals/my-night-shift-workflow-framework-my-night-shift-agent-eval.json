@@ -1,0 +1,62 @@
+{
+  "cases": [
+    {
+      "id": "smoke",
+      "input": "hello",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "agentId": "my-night-shift",
+            "bundleId": "my-night-shift-workflow-framework",
+            "caseId": "smoke"
+          }
+        }
+      },
+      "sessionId": "framework-my-night-shift-workflow-framework-my-night-shift-smoke",
+      "tags": [
+        "framework",
+        "conformance"
+      ]
+    }
+  ],
+  "description": "Code-first conformance suite for AgentSpec my-night-shift.",
+  "id": "my-night-shift-workflow-framework-my-night-shift-agent-eval",
+  "judges": [
+    {
+      "id": "trace-model-turn",
+      "kind": "trace.includes",
+      "params": {
+        "kinds": [
+          "run.started",
+          "model.requested",
+          "model.responded"
+        ]
+      }
+    },
+    {
+      "id": "model-turn-budget",
+      "kind": "trace.max_turns",
+      "params": {
+        "max": 8
+      }
+    },
+    {
+      "id": "tool-success-rate",
+      "kind": "tool.success_rate",
+      "params": {
+        "min": 1
+      }
+    }
+  ],
+  "metadata": {
+    "omega": {
+      "framework": {
+        "agentId": "my-night-shift",
+        "artifact": "agent_eval_suite",
+        "bundleId": "my-night-shift-workflow-framework"
+      }
+    }
+  },
+  "name": "My Night Shift Agent Conformance",
+  "passThreshold": 1
+}

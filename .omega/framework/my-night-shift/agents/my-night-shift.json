@@ -1,0 +1,289 @@
+{
+  "description": "Build a reliable local agent for My Night Shift with FCC Gemini and OpenRouter failover.",
+  "guardrails": [
+    {
+      "builtin": "secrets",
+      "description": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
+      "id": "no-secrets",
+      "severity": "block"
+    },
+    {
+      "description": "Require explicit approval before external side effects, commitments, sends, deletes, purchases, or policy-sensitive changes.",
+      "id": "approval-for-external-actions",
+      "severity": "warn"
+    }
+  ],
+  "handoffPolicies": [
+    {
+      "budget": {
+        "maxDurationMs": 120000,
+        "maxModelCalls": 8,
+        "maxToolCalls": 6
+      },
+      "expectedEvidence": [
+        "handoff_reason",
+        "context_summary",
+        "peer_result"
+      ],
+      "purpose": "Route work to a peer when the current agent reaches that specialty boundary.",
+      "requireApproval": true,
+      "toAgentId": "human-reviewer",
+      "trustLevel": "review_required"
+    }
+  ],
+  "handoffs": [
+    "human-reviewer"
+  ],
+  "id": "my-night-shift",
+  "instructions": "Operate as Reliable Local My Night Shift Agent. User goal: Build a reliable local agent for My Night Shift. Convert each request into an explicit plan before using tools. Assemble cited context from memory and attached files before making decisions. Prefer deterministic workflow steps for routing, checks, approvals, and finalization. Use tools only when their output is needed and summarize the evidence they return. Escalate or ask for approval before risky, irreversible, external, or policy-sensitive actions. The runtime tries local FCC Gemini first, then two verified Gemini API keys, then two verified OpenRouter keys when the preceding provider fails. Refer to the project by its name, My Night Shift, when answering project-specific requests.",
+  "learning": {
+    "minConfidence": 0.78,
+    "mode": "supervised",
+    "promoteAfter": 3,
+    "reviewRequiredFor": [
+      "safety",
+      "procedure",
+      "external-action"
+    ],
+    "scopes": [
+      "agent",
+      "workspace"
+    ]
+  },
+  "memory": {
+    "contextBudget": 1200,
+    "enabled": true,
+    "kinds": [
+      "semantic",
+      "procedural",
+      "episodic"
+    ],
+    "scopes": [
+      "agent",
+      "workspace"
+    ],
+    "tags": [
+      "enterprise",
+      "governed"
+    ],
+    "topK": 8,
+    "writeAssistantMessages": true,
+    "writeUserMessages": true
+  },
+  "metadata": {
+    "modelRouting": {
+      "credentialRef": "GEMINI_API_KEY_2, GEMINI_API_KEY_3, OPENROUTER_API_KEY, OPENROUTER_API_KEY_2",
+      "fallback": "Two tested Gemini API keys, then two tested OpenRouter keys",
+      "modelRef": "gemini/models/gemini-3.1-flash-lite; deepseek/deepseek-v4.1-flash-1214",
+      "primary": "gemini/models/gemini-3.1-flash-lite via local FCC loopback"
+    },
+    "omegaBlueprint": {
+      "entryNodeId": "agent",
+      "id": "my-night-shift-blueprint",
+      "modules": [
+        {
+          "detail": "Build a reliable local agent for My Night Shift.",
+          "kind": "agent",
+          "label": "My Night Shift",
+          "nodeId": "agent",
+          "status": "compiled"
+        },
+        {
+          "detail": "FCC native Gemini endpoint; gemini/models/gemini-3.1-flash-lite",
+          "kind": "model",
+          "label": "FCC Gemini 3.1 Flash Lite",
+          "nodeId": "model",
+          "status": "compiled"
+        },
+        {
+          "detail": "approval_request",
+          "kind": "tool",
+          "label": "approval_request",
+          "nodeId": "tool_approval_request",
+          "status": "compiled"
+        },
+        {
+          "detail": "search_docs",
+          "kind": "tool",
+          "label": "search_docs",
+          "nodeId": "tool_search_docs",
+          "status": "compiled"
+        },
+        {
+          "detail": "create_ticket",
+          "kind": "tool",
+          "label": "create_ticket",
+          "nodeId": "tool_create_ticket",
+          "status": "compiled"
+        },
+        {
+          "detail": "approval-aware-execution",
+          "kind": "skill",
+          "label": "approval-aware-execution",
+          "nodeId": "skill_approval_aware_execution",
+          "status": "compiled"
+        },
+        {
+          "detail": "human-reviewer route; review_required; 120000ms budget",
+          "kind": "handoff",
+          "label": "human-reviewer",
+          "nodeId": "handoff_human_reviewer",
+          "status": "compiled"
+        },
+        {
+          "detail": "enabled across agent, workspace",
+          "kind": "memory",
+          "label": "Memory",
+          "nodeId": "memory",
+          "status": "compiled"
+        },
+        {
+          "detail": "mode supervised",
+          "kind": "learning",
+          "label": "Learning",
+          "nodeId": "learning",
+          "status": "compiled"
+        },
+        {
+          "detail": "mode local",
+          "kind": "sandbox",
+          "label": "Sandbox",
+          "nodeId": "sandbox",
+          "status": "compiled"
+        },
+        {
+          "detail": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
+          "kind": "guardrail",
+          "label": "no-secrets",
+          "nodeId": "guardrail_no_secrets",
+          "status": "compiled"
+        },
+        {
+          "detail": "Require explicit approval before external side effects, commitments, sends, deletes, purchases, or policy-sensitive changes.",
+          "kind": "guardrail",
+          "label": "approval-for-external-actions",
+          "nodeId": "guardrail_approval_for_external_actions",
+          "status": "compiled"
+        },
+        {
+          "detail": "required release gate",
+          "kind": "eval",
+          "label": "Eval gate",
+          "nodeId": "eval_gate",
+          "status": "compiled"
+        },
+        {
+          "detail": "required release gate",
+          "kind": "simulation",
+          "label": "Simulation gate",
+          "nodeId": "simulation_gate",
+          "status": "compiled"
+        },
+        {
+          "detail": "required release gate",
+          "kind": "optimization",
+          "label": "Optimization gate",
+          "nodeId": "optimization_gate",
+          "status": "compiled"
+        },
+        {
+          "detail": "CLI, API worker, container, or embedded SDK target",
+          "kind": "deployment",
+          "label": "Deployment",
+          "nodeId": "deployment",
+          "status": "ignored"
+        }
+      ],
+      "name": "My Night Shift Blueprint",
+      "releaseGates": [
+        {
+          "command": "omega eval --spec omega.agent.json --suite examples/omega.eval.json",
+          "id": "quality-gate",
+          "kind": "eval",
+          "nodeId": "eval_gate",
+          "required": true
+        },
+        {
+          "command": "omega simulate --spec omega.agent.json --scenario examples/omega.simulation.json",
+          "id": "conversation-gate",
+          "kind": "simulation",
+          "nodeId": "simulation_gate",
+          "required": true
+        },
+        {
+          "command": "omega optimize --plan examples/omega.optimize.json",
+          "id": "safe-optimizer",
+          "kind": "optimization",
+          "nodeId": "optimization_gate",
+          "required": true
+        }
+      ]
+    },
+    "omegaBuilderBrief": {
+      "brief": "Build a reliable local agent for My Night Shift.",
+      "category": "enterprise",
+      "guardrails": [
+        "no-secrets",
+        "approval-for-external-actions"
+      ],
+      "handoffs": [
+        "human-reviewer"
+      ],
+      "recommendedHandoffs": [
+        "human-reviewer"
+      ],
+      "recommendedSkills": [
+        "approval-aware-execution"
+      ],
+      "recommendedTools": [
+        "approval_request",
+        "search_docs",
+        "create_ticket"
+      ],
+      "signals": [
+        "governed"
+      ],
+      "skills": [
+        "approval-aware-execution"
+      ],
+      "source": "brief-compiler",
+      "tools": [
+        "approval_request",
+        "search_docs",
+        "create_ticket"
+      ]
+    },
+    "omegaInit": {
+      "brief": "Build a reliable local agent for My Night Shift.",
+      "generatedAt": "2026-12-20T15:59:52.677Z",
+      "sandboxMode": "local",
+      "source": "omega init"
+    },
+    "omegaSchemaArtifactKind": "agent_spec",
+    "omegaSchemaVersion": "2026-05-25"
+  },
+  "modalities": [
+    "text"
+  ],
+  "model": "gemini/models/gemini-3.1-flash-lite",
+  "name": "My Night Shift",
+  "sandbox": {
+    "commandAllowlist": [
+      "node",
+      "python3"
+    ],
+    "inheritEnv": false,
+    "mode": "local",
+    "network": "none",
+    "root": ".omega/workspace",
+    "timeoutMs": 60000
+  },
+  "skills": [
+    "approval-aware-execution"
+  ],
+  "tools": [
+    "approval_request",
+    "search_docs",
+    "create_ticket"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "My Night Shift",
+  "entries": [
+    {
+      "id": "my-night-shift",
+      "kind": "workflow",
+      "module": "./quickstart.ts",
+      "export": "workflow"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "runId": "4f1c5aee-3e03-41ae-a5cb-bea71506ac8b",
+  "createdAt": "2026-12-23T16:43:22.253Z",
+  "updatedAt": "2026-12-23T17:04:17.620Z",
+  "status": "completed",
+  "targetFile": "scripts\\check-failover.ts",
+  "stages": {
+    "analyze": "completed",
+    "handoff": "completed",
+    "prepare-fix": "completed",
+    "apply-fix": "skipped",
+    "local-tests": "completed",
+    "tirion-review": "completed",
+    "sonar-review": "skipped"
+  },
+  "targetHash": "6d09a75ebae9e87aa2eaa238adb585798e40e5bee46615c0395996acda7709c2",
+  "analysis": {
+    "finding": "The cancellation test uses a provider that throws a generic Error(\"cancelled\") rather than a real AbortError or observing the request to assert that the signal was aborted, so the pass condition does not verify actual cancellation propagation.",
+    "rationale": "In the third assertion block (lines ~67-92), the controller is aborted, and the stub `cancelledPrimary.generate()` throws a hardcoded string matching /abort/i. The test then only asserts that the thrown message matches /abort/i and that `backupCalled === false`. Because createFailoverProvider's failover logic is presumably keyed on `signal.aborted` (or on recognizing an abort error) to suppress fallback, this test cannot distinguish between (a) the failover wrapper correctly detecting the aborted signal and rethrowing, and (b) the wrapper blindly rethrowing any error matching /abort/i, or even the stub itself being the sole reason no backup ran. A regression where the wrapper routes aborted signals into the fallback path would only be caught if the stub actually honored the signal (e.g. rejected with a DOMException named AbortError, or checked `signal?.aborted`); conversely a regression where the wrapper swallowed the abort entirely would not be distinguished from a stub-generated throw. The test therefore provides no evidence that `signal` is even consulted.",
+    "recommendation": "Have the cancelledPrimary stub assert `request.signal?.aborted === true` before throwing a genuine abort-style error (e.g. `throw new DOMException(\"The operation was aborted.\", \"AbortError\")`), and additionally add a case where the primary resolves normally with an un-aborted signal but the signal is aborted mid-flight (aborted before backup dispatch) to prove the wrapper inspects the signal rather than the error message. Optionally assert that the backup provider's `generate` saw no invocation AND that the propagated error is the primary's own error identity (`assert.rejects(p, (e) => e === sentinel)`).",
+    "confidence": 0.62
+  },
+  "handoff": "{\"from\":\"night-shift-analyzer\",\"to\":\"night-shift-executor\",\"targetFile\":\"scripts\\\\check-failover.ts\",\"sourceSha256\":\"6d09a75ebae9e87aa2eaa238adb585798e40e5bee46615c0395996acda7709c2\",\"finding\":\"The cancellation test uses a provider that throws a generic Error(\\\"cancelled\\\") rather than a real AbortError or observing the request to assert that the signal was aborted, so the pass condition does not verify actual cancellation propagation.\",\"rationale\":\"In the third assertion block (lines ~67-92), the controller is aborted, and the stub `cancelledPrimary.generate()` throws a hardcoded string matching /abort/i. The test then only asserts that the thrown message matches /abort/i and that `backupCalled === false`. Because createFailoverProvider's failover logic is presumably keyed on `signal.aborted` (or on recognizing an abort error) to suppress fallback, this test cannot distinguish between (a) the failover wrapper correctly detecting the aborted signal and rethrowing, and (b) the wrapper blindly rethrowing any error matching /abort/i, or even the stub itself being the sole reason no backup ran. A regression where the wrapper routes aborted signals into the fallback path would only be caught if the stub actually honored the signal (e.g. rejected with a DOMException named AbortError, or checked `signal?.aborted`); conversely a regression where the wrapper swallowed the abort entirely would not be distinguished from a stub-generated throw. The test therefore provides no evidence that `signal` is even consulted.\",\"recommendation\":\"Have the cancelledPrimary stub assert `request.signal?.aborted === true` before throwing a genuine abort-style error (e.g. `throw new DOMException(\\\"The operation was aborted.\\\", \\\"AbortError\\\")`), and additionally add a case where the primary resolves normally with an un-aborted signal but the signal is aborted mid-flight (aborted before backup dispatch) to prove the wrapper inspects the signal rather than the error message. Optionally assert that the backup provider's `generate` saw no invocation AND that the propagated error is the primary's own error identity (`assert.rejects(p, (e) => e === sentinel)`).\",\"confidence\":0.62}",
+  "patch": {
+    "noChange": true,
+    "reason": "The test already exercises the claimed cancellation path: it aborts the controller before calling generate, and the verified runtime behavior is that modelRouter.generate calls request.signal?.throwIfAborted() before selecting or dispatching a provider. Thus the aborted signal prevents primary dispatch and backup invocation regardless of the stub's throw, so the finding's concern about the stub masking signal handling is unsupported.",
+    "beforeHash": "6d09a75ebae9e87aa2eaa238adb585798e40e5bee46615c0395996acda7709c2",
+    "afterHash": "6d09a75ebae9e87aa2eaa238adb585798e40e5bee46615c0395996acda7709c2"
+  },
+  "validation": "passed",
+  "tirionReview": "The analyzer identified one finding in `check-failover.ts`. Please provide the specific content of that finding so I can review it for missing validation or risks.\n"
+}

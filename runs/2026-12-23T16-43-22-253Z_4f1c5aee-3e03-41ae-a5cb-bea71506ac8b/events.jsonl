@@ -1,0 +1,47 @@
+{"timestamp":"2026-12-23T16:43:22.268Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"pipeline","status":"running","detail":"Pipeline started or resumed."}
+{"timestamp":"2026-12-23T16:43:22.277Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"analyze","status":"running","detail":"Stage started."}
+{"timestamp":"2026-12-23T16:43:22.297Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"analyze","status":"blocked","detail":"Local FCC is unavailable (UNEXPECTED); no source was sent."}
+{"timestamp":"2026-12-23T16:44:45.896Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"pipeline","status":"running","detail":"Pipeline started or resumed."}
+{"timestamp":"2026-12-23T16:44:45.905Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"analyze","status":"running","detail":"Stage started."}
+{"timestamp":"2026-12-23T16:44:45.925Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"analyze","status":"blocked","detail":"Local FCC is unavailable (ECONNREFUSED); no source was sent."}
+{"timestamp":"2026-12-23T16:45:26.235Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"pipeline","status":"running","detail":"Pipeline started or resumed."}
+{"timestamp":"2026-12-23T16:45:26.248Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"analyze","status":"running","detail":"Stage started."}
+{"timestamp":"2026-12-23T16:45:26.273Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"analyze","status":"blocked","detail":"Local FCC is unavailable (ECONNREFUSED); no source was sent."}
+{"timestamp":"2026-12-23T16:58:41.457Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"pipeline","status":"running","detail":"Pipeline started or resumed."}
+{"timestamp":"2026-12-23T16:58:41.465Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"analyze","status":"running","detail":"Stage started."}
+{"timestamp":"2026-12-23T16:58:41.515Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"analyze","status":"failed","detail":"Stage failed (UNEXPECTED); it can be resumed."}
+{"timestamp":"2026-12-23T16:59:26.309Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"pipeline","status":"running","detail":"Pipeline started or resumed."}
+{"timestamp":"2026-12-23T16:59:26.317Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"analyze","status":"running","detail":"Stage started."}
+{"timestamp":"2026-12-23T16:59:26.363Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"analyze","status":"failed","detail":"Stage failed (UNEXPECTED); it can be resumed."}
+{"timestamp":"2026-12-23T16:59:59.495Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"pipeline","status":"running","detail":"Pipeline started or resumed."}
+{"timestamp":"2026-12-23T16:59:59.504Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"analyze","status":"running","detail":"Stage started."}
+{"timestamp":"2026-12-23T16:59:59.550Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"analyze","status":"failed","detail":"Stage failed (RANGEERROR); it can be resumed."}
+{"timestamp":"2026-12-23T17:00:24.751Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"pipeline","status":"running","detail":"Pipeline started or resumed."}
+{"timestamp":"2026-12-23T17:00:24.759Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"analyze","status":"running","detail":"Stage started."}
+{"timestamp":"2026-12-23T17:00:28.224Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"analyze","status":"completed","detail":"Analyzer completed and saved its finding."}
+{"timestamp":"2026-12-23T17:00:28.232Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"handoff","status":"running","detail":"Stage started."}
+{"timestamp":"2026-12-23T17:00:28.239Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"handoff","status":"completed","detail":"Analyzer finding handed off to the executor."}
+{"timestamp":"2026-12-23T17:00:28.246Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"prepare-fix","status":"running","detail":"Stage started."}
+{"timestamp":"2026-12-23T17:00:32.046Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"prepare-fix","status":"failed","detail":"Executor replacement was not unique; source was not changed."}
+{"timestamp":"2026-12-23T17:01:00.219Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"pipeline","status":"running","detail":"Pipeline started or resumed."}
+{"timestamp":"2026-12-23T17:01:00.236Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"prepare-fix","status":"running","detail":"Stage started."}
+{"timestamp":"2026-12-23T17:01:03.169Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"prepare-fix","status":"failed","detail":"Executor replacement was not unique; source was not changed."}
+{"timestamp":"2026-12-23T17:01:47.230Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"pipeline","status":"running","detail":"Pipeline started or resumed."}
+{"timestamp":"2026-12-23T17:01:47.239Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"prepare-fix","status":"running","detail":"Stage started."}
+{"timestamp":"2026-12-23T17:01:49.015Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"prepare-fix","status":"failed","detail":"Executor replacement was not unique; source was not changed."}
+{"timestamp":"2026-12-23T17:02:14.351Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"pipeline","status":"running","detail":"Pipeline started or resumed."}
+{"timestamp":"2026-12-23T17:02:14.358Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"prepare-fix","status":"running","detail":"Stage started."}
+{"timestamp":"2026-12-23T17:02:16.428Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"prepare-fix","status":"completed","detail":"Executor declined an unsupported or unsafe fix."}
+{"timestamp":"2026-12-23T17:02:16.440Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"apply-fix","status":"running","detail":"Stage started."}
+{"timestamp":"2026-12-23T17:02:16.447Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"apply-fix","status":"skipped","detail":"No source change was requested."}
+{"timestamp":"2026-12-23T17:02:16.454Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"local-tests","status":"running","detail":"Stage started."}
+{"timestamp":"2026-12-23T17:02:27.875Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"local-tests","status":"completed","detail":"TypeScript and the targeted failover check passed."}
+{"timestamp":"2026-12-23T17:02:27.884Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"tirion-review","status":"running","detail":"Stage started."}
+{"timestamp":"2026-12-23T17:02:30.492Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"tirion-review","status":"failed","detail":"Tirion review exited with status 1."}
+{"timestamp":"2026-12-23T17:02:30.505Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"sonar-review","status":"running","detail":"Stage started."}
+{"timestamp":"2026-12-23T17:02:30.513Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"sonar-review","status":"skipped","detail":"SonarQube host or project key is not configured."}
+{"timestamp":"2026-12-23T17:02:30.521Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"pipeline","status":"completed_with_findings","detail":"Pipeline finished with one or more failed quality checks."}
+{"timestamp":"2026-12-23T17:03:50.274Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"pipeline","status":"running","detail":"Pipeline started or resumed."}
+{"timestamp":"2026-12-23T17:03:50.282Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"tirion-review","status":"running","detail":"Stage started."}
+{"timestamp":"2026-12-23T17:04:17.612Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"tirion-review","status":"completed","detail":"Tirion reviewed the non-sensitive finding and validation summary in an isolated workspace."}
+{"timestamp":"2026-12-23T17:04:17.620Z","runId":"4f1c5aee-3e03-41ae-a5cb-bea71506ac8b","stage":"pipeline","status":"completed","detail":"Pipeline finished."}
